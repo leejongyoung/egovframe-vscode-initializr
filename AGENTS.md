@@ -13,7 +13,7 @@ fork-only and must be excluded from submissions to
   guidance live here. Start upstream-bound topics from current `main`; start
   fork-infrastructure topics from `work`. Open fork PRs against `work`, run
   checks, and review before considering an upstream submission.
-- Only `main` is mirrored. `legacy` preserves the previous fork's `work`;
+- `main` and numeric `x.y.x` release branches are mirrored. `legacy` preserves the previous fork's `work`;
   `legacy/heads/*` and `legacy/tags/*` tags preserve its other branches and
   releases. Use the [legacy records](https://github.com/leejongyoung/egovframe-vscode-initializr/tree/legacy-records)
   for pre-migration issues, PRs and comments. Do not merge either archive
