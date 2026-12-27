@@ -1,0 +1,26 @@
+[
+  {
+    "sha": "487ef9c2afcfa7047b48abe6d50d5a82154c95f5",
+    "filename": "package-lock.json",
+    "status": "modified",
+    "additions": 13,
+    "deletions": 13,
+    "changes": 26,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/a330c1223c4406a43755366eb3ee136de96713d0/package-lock.json",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/a330c1223c4406a43755366eb3ee136de96713d0/package-lock.json",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/package-lock.json?ref=a330c1223c4406a43755366eb3ee136de96713d0",
+    "patch": "@@ -9,10 +9,10 @@\n \t\t\t\"version\": \"5.0.6\",\n \t\t\t\"license\": \"Apache-2.0\",\n \t\t\t\"dependencies\": {\n-\t\t\t\t\"adm-zip\": \"0.6.0\",\n+\t\t\t\t\"adm-zip\": \"0.6.1\",\n \t\t\t\t\"fs-extra\": \"11.2.0\",\n-\t\t\t\t\"handlebars\": \"4.7.9\",\n-\t\t\t\t\"zod\": \"4.4.3\"\n+\t\t\t\t\"handlebars\": \"4.7.10\",\n+\t\t\t\t\"zod\": \"4.6.7\"\n \t\t\t},\n \t\t\t\"devDependencies\": {\n \t\t\t\t\"@types/adm-zip\": \"0.5.8\",\n@@ -2510,9 +2510,9 @@\n \t\t\t}\n \t\t},\n \t\t\"node_modules/adm-zip\": {\n-\t\t\t\"version\": \"0.6.0\",\n-\t\t\t\"resolved\": \"https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.0.tgz\",\n-\t\t\t\"integrity\": \"sha512-XleryMhbuksdKtofnWZ9Sk+4CUTbms4Mb/EU32SZwToAyZ5RgVos/ki8n+yr0LWHOGKuakbXTuuYNHLQjhddgg==\",\n+\t\t\t\"version\": \"0.6.1\",\n+\t\t\t\"resolved\": \"https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.1.tgz\",\n+\t\t\t\"integrity\": \"sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==\",\n \t\t\t\"license\": \"MIT\",\n \t\t\t\"engines\": {\n \t\t\t\t\"node\": \">=14.0\"\n@@ -4623,12 +4623,12 @@\n \t\t\t\"license\": \"MIT\"\n \t\t},\n \t\t\"node_modules/handlebars\": {\n-\t\t\t\"version\": \"4.7.9\",\n-\t\t\t\"resolved\": \"https://registry.npmjs.org/handlebars/-/handlebars-4.7.9.tgz\",\n-\t\t\t\"integrity\": \"sha512-4E71E0rpOaQuJR2A3xDZ+GM1HyWYv1clR58tC8emQNeQe3RH7MAzSbat+V0wG78LQBo6m6bzSG/L4pBuCsgnUQ==\",\n+\t\t\t\"version\": \"4.7.10\",\n+\t\t\t\"resolved\": \"https://registry.npmjs.org/handlebars/-/handlebars-4.7.10.tgz\",\n+\t\t\t\"integrity\": \"sha512-P5VJMVM7qgBn6vjXMw8WG9uVI+ncf2pi72j4de4yz5ZULLj2RGqLYaKOYGsgyrViQ0tePOVlN1tDCCXXtFqXKg==\",\n \t\t\t\"license\": \"MIT\",\n \t\t\t\"dependencies\": {\n-\t\t\t\t\"minimist\": \"^1.2.5\",\n+\t\t\t\t\"minimist\": \"^1.2.8\",\n \t\t\t\t\"neo-async\": \"^2.6.2\",\n \t\t\t\t\"source-map\": \"^0.6.1\",\n \t\t\t\t\"wordwrap\": \"^1.0.0\"\n@@ -9429,9 +9429,9 @@\n \t\t\t}\n \t\t},\n \t\t\"node_modules/zod\": {\n-\t\t\t\"version\": \"4.4.3\",\n-\t\t\t\"resolved\": \"https://registry.npmjs.org/zod/-/zod-4.4.3.tgz\",\n-\t\t\t\"integrity\": \"sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==\",\n+\t\t\t\"version\": \"4.6.7\",\n+\t\t\t\"resolved\": \"https://registry.npmjs.org/zod/-/zod-4.6.7.tgz\",\n+\t\t\t\"integrity\": \"sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==\",\n \t\t\t\"license\": \"MIT\",\n \t\t\t\"funding\": {\n \t\t\t\t\"url\": \"https://github.com/sponsors/colinhacks\""
+  },
+  {
+    "sha": "fb027f314069fd9acd1c0c67daec0310f2f2db42",
+    "filename": "package.json",
+    "status": "modified",
+    "additions": 3,
+    "deletions": 3,
+    "changes": 6,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/a330c1223c4406a43755366eb3ee136de96713d0/package.json",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/a330c1223c4406a43755366eb3ee136de96713d0/package.json",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/package.json?ref=a330c1223c4406a43755366eb3ee136de96713d0",
+    "patch": "@@ -173,9 +173,9 @@\n \t\t\"vitest\": \"3.0.9\"\n \t},\n \t\"dependencies\": {\n-\t\t\"adm-zip\": \"0.6.0\",\n+\t\t\"adm-zip\": \"0.6.1\",\n \t\t\"fs-extra\": \"11.2.0\",\n-\t\t\"handlebars\": \"4.7.9\",\n-\t\t\"zod\": \"4.4.3\"\n+\t\t\"handlebars\": \"4.7.10\",\n+\t\t\"zod\": \"4.6.7\"\n \t}\n }"
+  }
+]

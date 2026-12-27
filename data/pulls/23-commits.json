@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "87724be146352fdd8a13ef98cea870c7e8174662",
+    "node_id": "C_kwDOU78a4doAKDg3NzI0YmUxNDYzNTJmZGQ4YTEzZWY5OGNlYTg3MGM3ZTgxNzQ2NjI",
+    "commit": {
+      "author": {
+        "name": "Lee Jongyoung",
+        "email": "105860712+leejongyoung@users.noreply.github.com",
+        "date": "2026-12-27T07:15:05Z"
+      },
+      "committer": {
+        "name": "Lee Jongyoung",
+        "email": "105860712+leejongyoung@users.noreply.github.com",
+        "date": "2026-12-27T07:15:05Z"
+      },
+      "message": "ci: 포크 이슈에 업스트림 PR 관제 자동화 적용\n\nRefs: #21, #22",
+      "tree": {
+        "sha": "b1e934b5017c52a50ef432103a40e11f86274a13",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/b1e934b5017c52a50ef432103a40e11f86274a13"
+      },
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/87724be146352fdd8a13ef98cea870c7e8174662",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/87724be146352fdd8a13ef98cea870c7e8174662",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/87724be146352fdd8a13ef98cea870c7e8174662",
+    "comments_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/87724be146352fdd8a13ef98cea870c7e8174662/comments",
+    "author": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "ee6c6a929f0440daafbcfb6e2bff11673dcb3506",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/ee6c6a929f0440daafbcfb6e2bff11673dcb3506",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/ee6c6a929f0440daafbcfb6e2bff11673dcb3506"
+      }
+    ]
+  }
+]

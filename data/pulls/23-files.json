@@ -1,0 +1,26 @@
+[
+  {
+    "sha": "19d5e3466d8df88c1cd3e0578dbb8dc1ef32dbd5",
+    "filename": ".github/workflows/check-upstream-pr-hygiene.yml",
+    "status": "modified",
+    "additions": 30,
+    "deletions": 25,
+    "changes": 55,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/87724be146352fdd8a13ef98cea870c7e8174662/.github%2Fworkflows%2Fcheck-upstream-pr-hygiene.yml",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/87724be146352fdd8a13ef98cea870c7e8174662/.github%2Fworkflows%2Fcheck-upstream-pr-hygiene.yml",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/.github%2Fworkflows%2Fcheck-upstream-pr-hygiene.yml?ref=87724be146352fdd8a13ef98cea870c7e8174662",
+    "patch": "@@ -1,29 +1,34 @@\n-name: Check upstream PR head hygiene\n+name: Monitor upstream PRs and check submission branches\n \n-# The default branch owns the schedule, so it also checks PR heads created\n-# from branches that never contained this workflow.\n on:\n-    schedule:\n-        - cron: \"45 15 * * *\"\n-    workflow_dispatch:\n+  schedule:\n+    - cron: '45 15 * * *'\n+  workflow_dispatch:\n+\n+concurrency:\n+  group: upstream-pr-monitor\n+  cancel-in-progress: false\n \n jobs:\n-    check:\n-        if: github.repository == 'leejongyoung/egovframe-vscode-initializr'\n-        runs-on: ubuntu-latest\n-        steps:\n-            - name: Flag upstream PRs using a development branch as head\n-              env:\n-                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n-              run: |\n-                  set -euo pipefail\n-                  prs=\"$(gh pr list --repo eGovFramework/egovframe-vscode-initializr \\\n-                    --author leejongyoung --state open --limit 1000 \\\n-                    --json number,headRefName,url)\"\n-                  bad=\"$(echo \"$prs\" | jq -r '.[] | select(.headRefName | startswith(\"upstream-submit/\") | not) | \"#\\(.number) (head: \\(.headRefName)) \\(.url)\"')\"\n-                  if [ -n \"$bad\" ]; then\n-                    echo '::error::Open upstream PRs must use disposable upstream-submit/* heads.'\n-                    echo \"$bad\"\n-                    exit 1\n-                  fi\n-                  echo 'All open upstream PRs use disposable submission heads.'\n+  check:\n+    if: github.repository == 'leejongyoung/egovframe-vscode-initializr' && github.ref == 'refs/heads/work'\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+      issues: write\n+    steps:\n+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n+        with:\n+          repository: leejongyoung/egovframe-docs\n+          ref: fc147f6aae6c295bfa6f26d7b871beb86c4047ea\n+          sparse-checkout: |\n+            /scripts/fork_github.py\n+            /scripts/monitor_upstream_prs.py\n+          sparse-checkout-cone-mode: false\n+          persist-credentials: false\n+      - name: Update fork PR monitor and flag non-disposable submission branches\n+        env:\n+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n+          UPSTREAM_REPOSITORY: eGovFramework/egovframe-vscode-initializr\n+          MONITOR_ISSUE: '22'\n+        run: python3 scripts/monitor_upstream_prs.py --publish"
+  },
+  {
+    "sha": "1bd7318552186dba01dedf1993957ed16822a528",
+    "filename": "scripts/close_resolved_issues.py",
+    "status": "modified",
+    "additions": 2,
+    "deletions": 0,
+    "changes": 2,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/87724be146352fdd8a13ef98cea870c7e8174662/scripts%2Fclose_resolved_issues.py",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/87724be146352fdd8a13ef98cea870c7e8174662/scripts%2Fclose_resolved_issues.py",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/scripts%2Fclose_resolved_issues.py?ref=87724be146352fdd8a13ef98cea870c7e8174662",
+    "patch": "@@ -26,6 +26,8 @@ def main() -> None:\n     )\n     for issue in issues:\n         number = issue[\"number\"]\n+        if number == 22:  # Permanent upstream PR monitor, not a work item.\n+            continue\n         body = issue[\"body\"] or \"\"\n         if \" \" in CHECKBOX_RE.findall(body):\n             continue"
+  }
+]

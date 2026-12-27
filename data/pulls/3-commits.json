@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "a0d78bfd34e9500204698d8e25adfe9a8f6694dc",
+    "node_id": "C_kwDOU78a4doAKGEwZDc4YmZkMzRlOTUwMDIwNDY5OGQ4ZTI1YWRmZTlhOGY2Njk0ZGM",
+    "commit": {
+      "author": {
+        "name": "Lee Jongyoung",
+        "email": "leejongyoung@icloud.com",
+        "date": "2026-10-05T05:24:26Z"
+      },
+      "committer": {
+        "name": "Lee Jongyoung",
+        "email": "leejongyoung@icloud.com",
+        "date": "2026-10-05T05:24:26Z"
+      },
+      "message": "chore: establish fork collaboration workflow",
+      "tree": {
+        "sha": "b0957897259c936ef3c35fc77a2bc44fa4918339",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/b0957897259c936ef3c35fc77a2bc44fa4918339"
+      },
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/a0d78bfd34e9500204698d8e25adfe9a8f6694dc",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/a0d78bfd34e9500204698d8e25adfe9a8f6694dc",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/a0d78bfd34e9500204698d8e25adfe9a8f6694dc",
+    "comments_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/a0d78bfd34e9500204698d8e25adfe9a8f6694dc/comments",
+    "author": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bc1864133ef3143118d33afb7ce43f5b8f433d5a",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/bc1864133ef3143118d33afb7ce43f5b8f433d5a",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/bc1864133ef3143118d33afb7ce43f5b8f433d5a"
+      }
+    ]
+  }
+]

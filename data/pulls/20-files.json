@@ -1,0 +1,50 @@
+[
+  {
+    "sha": "1d31a9e9b26328a1ed3be7a5eaad6b206234d371",
+    "filename": "src/shared/dataTypes.ts",
+    "status": "modified",
+    "additions": 12,
+    "deletions": 0,
+    "changes": 12,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/7b41e7e4c15dcfe00dcb24027556946b85d3a236/src%2Fshared%2FdataTypes.ts",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/7b41e7e4c15dcfe00dcb24027556946b85d3a236/src%2Fshared%2FdataTypes.ts",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/src%2Fshared%2FdataTypes.ts?ref=7b41e7e4c15dcfe00dcb24027556946b85d3a236",
+    "patch": "@@ -9,6 +9,8 @@ const predefinedDataTypes: { [key: string]: string } = {\n \tNVARCHAR: \"java.lang.String\",\n \tNVARCHAR2: \"java.lang.String\",\n \tCHAR: \"java.lang.String\",\n+\tCHARACTER: \"java.lang.String\",\n+\tBPCHAR: \"java.lang.String\",\n \tNCHAR: \"java.lang.String\",\n \tTEXT: \"java.lang.String\",\n \tMEDIUMTEXT: \"java.lang.String\",\n@@ -18,9 +20,12 @@ const predefinedDataTypes: { [key: string]: string } = {\n \t// Integer types\n \tINT: \"java.lang.Integer\",\n \tINTEGER: \"java.lang.Integer\",\n+\tINT4: \"java.lang.Integer\",\n \tMEDIUMINT: \"java.lang.Integer\",\n \tBIGINT: \"java.lang.Long\",\n+\tINT8: \"java.lang.Long\",\n \tSMALLINT: \"java.lang.Short\",\n+\tINT2: \"java.lang.Short\",\n \tTINYINT: \"java.lang.Byte\",\n \t// NUMBER(Oracle)는 정밀도/스케일에 따라 매핑이 달라져 getJavaClassName에서 처리\n \n@@ -41,6 +46,7 @@ const predefinedDataTypes: { [key: string]: string } = {\n \tTIME: \"java.sql.Time\",\n \tDATETIME: \"java.util.Date\",\n \tTIMESTAMP: \"java.sql.Timestamp\",\n+\tTIMESTAMPTZ: \"java.sql.Timestamp\",\n \n \t// Boolean types\n \tBOOLEAN: \"java.lang.Boolean\",\n@@ -59,6 +65,12 @@ const predefinedDataTypes: { [key: string]: string } = {\n \tBINARY: \"byte[]\",\n \tVARBINARY: \"byte[]\",\n \n+\t// UUID/JSON은 드라이버의 getObject 반환형 대신 문자열 VO 필드로 생성한다.\n+\tUUID: \"java.lang.String\",\n+\tJSON: \"java.lang.String\",\n+\t// JSONB는 드라이버별 객체/사용자 TypeHandler 선택이 필요하므로 Object를 유지한다.\n+\tJSONB: \"java.lang.Object\",\n+\n \t// PostgreSQL specific types\n \tBYTEA: \"byte[]\",\n "
+  },
+  {
+    "sha": "10cfcfde960ec0b076cd0606dcf988797ec657f2",
+    "filename": "src/shared/ddlParser.ts",
+    "status": "modified",
+    "additions": 5,
+    "deletions": 2,
+    "changes": 7,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/7b41e7e4c15dcfe00dcb24027556946b85d3a236/src%2Fshared%2FddlParser.ts",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/7b41e7e4c15dcfe00dcb24027556946b85d3a236/src%2Fshared%2FddlParser.ts",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/src%2Fshared%2FddlParser.ts?ref=7b41e7e4c15dcfe00dcb24027556946b85d3a236",
+    "patch": "@@ -336,7 +336,10 @@ export function parseDDL(ddl: string): ParsedDDL {\n \t\t// 기본 컬럼 정보 추출 (백틱 처리 추가)\n \t\tconst parts = columnDef.split(\" \").filter((part) => part.trim()) // 빈 문자열 제거\n \t\tconst columnName = parts[0]?.replace(/[`\"']/g, \"\") // 백틱과 따옴표 제거\n-\t\tconst rawDataType = parts[1] ? parts[1].toUpperCase() : \"\"\n+\t\t// CHARACTER VARYING은 하나의 타입명으로 보존하되 뒤의 DEFAULT/제약조건은 읽지 않는다.\n+\t\tconst typeDefinition = columnDef.slice(columnDef.indexOf(\" \") + 1)\n+\t\tconst characterVaryingType = /^CHARACTER\\s+VARYING\\b(?:\\s*\\(\\s*\\d+\\s*\\))?/i.exec(typeDefinition)?.[0]\n+\t\tconst rawDataType = (characterVaryingType ?? parts[1] ?? \"\").toUpperCase()\n \n \t\t// 컬럼명 유효성 검사\n \t\tif (!columnName || columnName.trim() === \"\") {\n@@ -349,7 +352,7 @@ export function parseDDL(ddl: string): ParsedDDL {\n \t\t}\n \n \t\t// 데이터 타입에서 크기 정보 제거\n-\t\tconst dataType = RegExp(/^\\w+/).exec(rawDataType)?.[0] ?? rawDataType\n+\t\tconst dataType = RegExp(/^CHARACTER VARYING\\b|^\\w+/).exec(rawDataType)?.[0] ?? rawDataType\n \n \t\t// PRIMARY KEY 확인 (COMMENT 문자열 본문은 제외해 'primary key' 문구가 든 주석의 오탐 방지)\n \t\tconst columnDefWithoutComment = columnDef.replace(/COMMENT\\s+'(?:''|[^'])*'/i, \"\")"
+  },
+  {
+    "sha": "308460bd00749aff1ff0381c027cf4dc1bb0a697",
+    "filename": "webview-ui/src/utils/__tests__/dataTypes.spec.ts",
+    "status": "modified",
+    "additions": 20,
+    "deletions": 1,
+    "changes": 21,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/7b41e7e4c15dcfe00dcb24027556946b85d3a236/webview-ui%2Fsrc%2Futils%2F__tests__%2FdataTypes.spec.ts",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/7b41e7e4c15dcfe00dcb24027556946b85d3a236/webview-ui%2Fsrc%2Futils%2F__tests__%2FdataTypes.spec.ts",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/webview-ui%2Fsrc%2Futils%2F__tests__%2FdataTypes.spec.ts?ref=7b41e7e4c15dcfe00dcb24027556946b85d3a236",
+    "patch": "@@ -64,14 +64,33 @@ describe(\"getJavaClassName\", () => {\n \t\texpect(getJavaClassName(\"SET\")).toBe(\"java.lang.String\")\n \t})\n \n+\tit.each([\n+\t\t[\"UUID\", \"java.lang.String\"],\n+\t\t[\"JSON\", \"java.lang.String\"],\n+\t\t[\"JSONB\", \"java.lang.Object\"],\n+\t\t[\"INT2\", \"java.lang.Short\"],\n+\t\t[\"INT4\", \"java.lang.Integer\"],\n+\t\t[\"INT8\", \"java.lang.Long\"],\n+\t\t[\"TIMESTAMPTZ\", \"java.sql.Timestamp\"],\n+\t\t[\"TIMESTAMPTZ(6)\", \"java.sql.Timestamp\"],\n+\t\t[\"TIMESTAMP WITH TIME ZONE\", \"java.sql.Timestamp\"],\n+\t\t[\"CHARACTER\", \"java.lang.String\"],\n+\t\t[\"CHARACTER(5)\", \"java.lang.String\"],\n+\t\t[\"CHARACTER VARYING(50)\", \"java.lang.String\"],\n+\t\t[\"BPCHAR\", \"java.lang.String\"],\n+\t\t[\"BPCHAR(5)\", \"java.lang.String\"],\n+\t])(\"지원하는 타입 %s를 %s로 변환한다\", (sqlType, javaType) => {\n+\t\texpect(getJavaClassName(sqlType)).toBe(javaType)\n+\t\texpect(getJavaClassName(sqlType.toLowerCase())).toBe(javaType)\n+\t})\n+\n \tit(\"소문자 타입명을 대소문자 무관하게 처리한다\", () => {\n \t\texpect(getJavaClassName(\"varchar\")).toBe(\"java.lang.String\")\n \t\texpect(getJavaClassName(\"int\")).toBe(\"java.lang.Integer\")\n \t\texpect(getJavaClassName(\"timestamp\")).toBe(\"java.sql.Timestamp\")\n \t})\n \n \tit(\"알 수 없는 타입은 java.lang.Object를 반환한다\", () => {\n-\t\texpect(getJavaClassName(\"JSONB\")).toBe(\"java.lang.Object\")\n \t\texpect(getJavaClassName(\"UNKNOWN_TYPE\")).toBe(\"java.lang.Object\")\n \t\texpect(getJavaClassName(\"XML\")).toBe(\"java.lang.Object\")\n \t})"
+  },
+  {
+    "sha": "33282cdbbccd0996cb0d7d53120e746dc3a960ef",
+    "filename": "webview-ui/src/utils/__tests__/ddlParser.spec.ts",
+    "status": "modified",
+    "additions": 54,
+    "deletions": 2,
+    "changes": 56,
+    "blob_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/blob/7b41e7e4c15dcfe00dcb24027556946b85d3a236/webview-ui%2Fsrc%2Futils%2F__tests__%2FddlParser.spec.ts",
+    "raw_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/raw/7b41e7e4c15dcfe00dcb24027556946b85d3a236/webview-ui%2Fsrc%2Futils%2F__tests__%2FddlParser.spec.ts",
+    "contents_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/contents/webview-ui%2Fsrc%2Futils%2F__tests__%2FddlParser.spec.ts?ref=7b41e7e4c15dcfe00dcb24027556946b85d3a236",
+    "patch": "@@ -113,17 +113,69 @@ describe(\"ddlParser\", () => {\n \t\tconst result = parseDDL(`\n \t\t\tCREATE TABLE files (\n \t\t\t\tid INT,\n-\t\t\t\tmetadata JSONB\n+\t\t\t\tmetadata UNKNOWN_TYPE\n \t\t\t);\n \t\t`)\n \n \t\texpect(result.attributes[1]).toMatchObject({\n \t\t\tcolumnName: \"metadata\",\n-\t\t\tdataType: \"JSONB\",\n+\t\t\tdataType: \"UNKNOWN_TYPE\",\n \t\t\tjavaType: \"java.lang.Object\",\n \t\t})\n \t})\n \n+\tit(\"should map PostgreSQL aliases and preserve JSONB as Object\", () => {\n+\t\tconst result = parseDDL(`\n+\t\t\tCREATE TABLE post (\n+\t\t\t\tid UUID PRIMARY KEY,\n+\t\t\t\tthumbnail BYTEA,\n+\t\t\t\tmeta JSONB,\n+\t\t\t\tcontent JSON,\n+\t\t\t\tcreated TIMESTAMPTZ(6),\n+\t\t\t\tsmall_count INT2,\n+\t\t\t\tcount int4,\n+\t\t\t\tlarge_count INT8,\n+\t\t\t\tcode CHARACTER(5),\n+\t\t\t\tpadded BPCHAR(10)\n+\t\t\t);\n+\t\t`)\n+\n+\t\texpect(result.attributes.map(({ columnName, dataType, javaType }) => ({ columnName, dataType, javaType }))).toEqual([\n+\t\t\t{ columnName: \"id\", dataType: \"UUID\", javaType: \"java.lang.String\" },\n+\t\t\t{ columnName: \"thumbnail\", dataType: \"BYTEA\", javaType: \"byte[]\" },\n+\t\t\t{ columnName: \"meta\", dataType: \"JSONB\", javaType: \"java.lang.Object\" },\n+\t\t\t{ columnName: \"content\", dataType: \"JSON\", javaType: \"java.lang.String\" },\n+\t\t\t{ columnName: \"created\", dataType: \"TIMESTAMPTZ\", javaType: \"java.sql.Timestamp\" },\n+\t\t\t{ columnName: \"small_count\", dataType: \"INT2\", javaType: \"java.lang.Short\" },\n+\t\t\t{ columnName: \"count\", dataType: \"INT4\", javaType: \"java.lang.Integer\" },\n+\t\t\t{ columnName: \"large_count\", dataType: \"INT8\", javaType: \"java.lang.Long\" },\n+\t\t\t{ columnName: \"code\", dataType: \"CHARACTER\", javaType: \"java.lang.String\" },\n+\t\t\t{ columnName: \"padded\", dataType: \"BPCHAR\", javaType: \"java.lang.String\" },\n+\t\t])\n+\t\texpect(result.pkAttributes).toEqual([result.attributes[0]])\n+\t})\n+\n+\tit.each([\"CHARACTER VARYING(50)\", \"character varying ( 50 )\", \"CHARACTER\\n VARYING(50)\", \"CHARACTER VARYING\"])(\n+\t\t\"should preserve the multiword type %s without consuming constraints\",\n+\t\t(sqlType) => {\n+\t\t\tconst result = parseDDL(`\n+\t\t\tCREATE TABLE names (\n+\t\t\t\tname ${sqlType} NOT NULL DEFAULT 'VARYING' COMMENT 'Display name'\n+\t\t\t);\n+\t\t`)\n+\n+\t\t\texpect(result.attributes).toEqual([\n+\t\t\t\texpect.objectContaining({\n+\t\t\t\t\tcolumnName: \"name\",\n+\t\t\t\t\tdataType: \"CHARACTER VARYING\",\n+\t\t\t\t\tjavaType: \"java.lang.String\",\n+\t\t\t\t\tcomment: \"Display name\",\n+\t\t\t\t\tisPrimaryKey: false,\n+\t\t\t\t}),\n+\t\t\t])\n+\t\t},\n+\t)\n+\n \tit(\"should map MySQL text types to java.lang.String\", () => {\n \t\tconst result = parseDDL(`\n \t\t\tCREATE TABLE articles ("
+  }
+]

@@ -1,0 +1,187 @@
+diff --git a/src/shared/dataTypes.ts b/src/shared/dataTypes.ts
+index e93cdb3..1d31a9e 100644
+--- a/src/shared/dataTypes.ts
++++ b/src/shared/dataTypes.ts
+@@ -9,6 +9,8 @@ const predefinedDataTypes: { [key: string]: string } = {
+ 	NVARCHAR: "java.lang.String",
+ 	NVARCHAR2: "java.lang.String",
+ 	CHAR: "java.lang.String",
++	CHARACTER: "java.lang.String",
++	BPCHAR: "java.lang.String",
+ 	NCHAR: "java.lang.String",
+ 	TEXT: "java.lang.String",
+ 	MEDIUMTEXT: "java.lang.String",
+@@ -18,9 +20,12 @@ const predefinedDataTypes: { [key: string]: string } = {
+ 	// Integer types
+ 	INT: "java.lang.Integer",
+ 	INTEGER: "java.lang.Integer",
++	INT4: "java.lang.Integer",
+ 	MEDIUMINT: "java.lang.Integer",
+ 	BIGINT: "java.lang.Long",
++	INT8: "java.lang.Long",
+ 	SMALLINT: "java.lang.Short",
++	INT2: "java.lang.Short",
+ 	TINYINT: "java.lang.Byte",
+ 	// NUMBER(Oracle)는 정밀도/스케일에 따라 매핑이 달라져 getJavaClassName에서 처리
+ 
+@@ -41,6 +46,7 @@ const predefinedDataTypes: { [key: string]: string } = {
+ 	TIME: "java.sql.Time",
+ 	DATETIME: "java.util.Date",
+ 	TIMESTAMP: "java.sql.Timestamp",
++	TIMESTAMPTZ: "java.sql.Timestamp",
+ 
+ 	// Boolean types
+ 	BOOLEAN: "java.lang.Boolean",
+@@ -59,6 +65,12 @@ const predefinedDataTypes: { [key: string]: string } = {
+ 	BINARY: "byte[]",
+ 	VARBINARY: "byte[]",
+ 
++	// UUID/JSON은 드라이버의 getObject 반환형 대신 문자열 VO 필드로 생성한다.
++	UUID: "java.lang.String",
++	JSON: "java.lang.String",
++	// JSONB는 드라이버별 객체/사용자 TypeHandler 선택이 필요하므로 Object를 유지한다.
++	JSONB: "java.lang.Object",
++
+ 	// PostgreSQL specific types
+ 	BYTEA: "byte[]",
+ 
+diff --git a/src/shared/ddlParser.ts b/src/shared/ddlParser.ts
+index 238d65c..10cfcfd 100644
+--- a/src/shared/ddlParser.ts
++++ b/src/shared/ddlParser.ts
+@@ -336,7 +336,10 @@ export function parseDDL(ddl: string): ParsedDDL {
+ 		// 기본 컬럼 정보 추출 (백틱 처리 추가)
+ 		const parts = columnDef.split(" ").filter((part) => part.trim()) // 빈 문자열 제거
+ 		const columnName = parts[0]?.replace(/[`"']/g, "") // 백틱과 따옴표 제거
+-		const rawDataType = parts[1] ? parts[1].toUpperCase() : ""
++		// CHARACTER VARYING은 하나의 타입명으로 보존하되 뒤의 DEFAULT/제약조건은 읽지 않는다.
++		const typeDefinition = columnDef.slice(columnDef.indexOf(" ") + 1)
++		const characterVaryingType = /^CHARACTER\s+VARYING\b(?:\s*\(\s*\d+\s*\))?/i.exec(typeDefinition)?.[0]
++		const rawDataType = (characterVaryingType ?? parts[1] ?? "").toUpperCase()
+ 
+ 		// 컬럼명 유효성 검사
+ 		if (!columnName || columnName.trim() === "") {
+@@ -349,7 +352,7 @@ export function parseDDL(ddl: string): ParsedDDL {
+ 		}
+ 
+ 		// 데이터 타입에서 크기 정보 제거
+-		const dataType = RegExp(/^\w+/).exec(rawDataType)?.[0] ?? rawDataType
++		const dataType = RegExp(/^CHARACTER VARYING\b|^\w+/).exec(rawDataType)?.[0] ?? rawDataType
+ 
+ 		// PRIMARY KEY 확인 (COMMENT 문자열 본문은 제외해 'primary key' 문구가 든 주석의 오탐 방지)
+ 		const columnDefWithoutComment = columnDef.replace(/COMMENT\s+'(?:''|[^'])*'/i, "")
+diff --git a/webview-ui/src/utils/__tests__/dataTypes.spec.ts b/webview-ui/src/utils/__tests__/dataTypes.spec.ts
+index 83bfa1b..308460b 100644
+--- a/webview-ui/src/utils/__tests__/dataTypes.spec.ts
++++ b/webview-ui/src/utils/__tests__/dataTypes.spec.ts
+@@ -64,6 +64,26 @@ describe("getJavaClassName", () => {
+ 		expect(getJavaClassName("SET")).toBe("java.lang.String")
+ 	})
+ 
++	it.each([
++		["UUID", "java.lang.String"],
++		["JSON", "java.lang.String"],
++		["JSONB", "java.lang.Object"],
++		["INT2", "java.lang.Short"],
++		["INT4", "java.lang.Integer"],
++		["INT8", "java.lang.Long"],
++		["TIMESTAMPTZ", "java.sql.Timestamp"],
++		["TIMESTAMPTZ(6)", "java.sql.Timestamp"],
++		["TIMESTAMP WITH TIME ZONE", "java.sql.Timestamp"],
++		["CHARACTER", "java.lang.String"],
++		["CHARACTER(5)", "java.lang.String"],
++		["CHARACTER VARYING(50)", "java.lang.String"],
++		["BPCHAR", "java.lang.String"],
++		["BPCHAR(5)", "java.lang.String"],
++	])("지원하는 타입 %s를 %s로 변환한다", (sqlType, javaType) => {
++		expect(getJavaClassName(sqlType)).toBe(javaType)
++		expect(getJavaClassName(sqlType.toLowerCase())).toBe(javaType)
++	})
++
+ 	it("소문자 타입명을 대소문자 무관하게 처리한다", () => {
+ 		expect(getJavaClassName("varchar")).toBe("java.lang.String")
+ 		expect(getJavaClassName("int")).toBe("java.lang.Integer")
+@@ -71,7 +91,6 @@ describe("getJavaClassName", () => {
+ 	})
+ 
+ 	it("알 수 없는 타입은 java.lang.Object를 반환한다", () => {
+-		expect(getJavaClassName("JSONB")).toBe("java.lang.Object")
+ 		expect(getJavaClassName("UNKNOWN_TYPE")).toBe("java.lang.Object")
+ 		expect(getJavaClassName("XML")).toBe("java.lang.Object")
+ 	})
+diff --git a/webview-ui/src/utils/__tests__/ddlParser.spec.ts b/webview-ui/src/utils/__tests__/ddlParser.spec.ts
+index 850e6e6..33282cd 100644
+--- a/webview-ui/src/utils/__tests__/ddlParser.spec.ts
++++ b/webview-ui/src/utils/__tests__/ddlParser.spec.ts
+@@ -113,17 +113,69 @@ describe("ddlParser", () => {
+ 		const result = parseDDL(`
+ 			CREATE TABLE files (
+ 				id INT,
+-				metadata JSONB
++				metadata UNKNOWN_TYPE
+ 			);
+ 		`)
+ 
+ 		expect(result.attributes[1]).toMatchObject({
+ 			columnName: "metadata",
+-			dataType: "JSONB",
++			dataType: "UNKNOWN_TYPE",
+ 			javaType: "java.lang.Object",
+ 		})
+ 	})
+ 
++	it("should map PostgreSQL aliases and preserve JSONB as Object", () => {
++		const result = parseDDL(`
++			CREATE TABLE post (
++				id UUID PRIMARY KEY,
++				thumbnail BYTEA,
++				meta JSONB,
++				content JSON,
++				created TIMESTAMPTZ(6),
++				small_count INT2,
++				count int4,
++				large_count INT8,
++				code CHARACTER(5),
++				padded BPCHAR(10)
++			);
++		`)
++
++		expect(result.attributes.map(({ columnName, dataType, javaType }) => ({ columnName, dataType, javaType }))).toEqual([
++			{ columnName: "id", dataType: "UUID", javaType: "java.lang.String" },
++			{ columnName: "thumbnail", dataType: "BYTEA", javaType: "byte[]" },
++			{ columnName: "meta", dataType: "JSONB", javaType: "java.lang.Object" },
++			{ columnName: "content", dataType: "JSON", javaType: "java.lang.String" },
++			{ columnName: "created", dataType: "TIMESTAMPTZ", javaType: "java.sql.Timestamp" },
++			{ columnName: "small_count", dataType: "INT2", javaType: "java.lang.Short" },
++			{ columnName: "count", dataType: "INT4", javaType: "java.lang.Integer" },
++			{ columnName: "large_count", dataType: "INT8", javaType: "java.lang.Long" },
++			{ columnName: "code", dataType: "CHARACTER", javaType: "java.lang.String" },
++			{ columnName: "padded", dataType: "BPCHAR", javaType: "java.lang.String" },
++		])
++		expect(result.pkAttributes).toEqual([result.attributes[0]])
++	})
++
++	it.each(["CHARACTER VARYING(50)", "character varying ( 50 )", "CHARACTER\n VARYING(50)", "CHARACTER VARYING"])(
++		"should preserve the multiword type %s without consuming constraints",
++		(sqlType) => {
++			const result = parseDDL(`
++			CREATE TABLE names (
++				name ${sqlType} NOT NULL DEFAULT 'VARYING' COMMENT 'Display name'
++			);
++		`)
++
++			expect(result.attributes).toEqual([
++				expect.objectContaining({
++					columnName: "name",
++					dataType: "CHARACTER VARYING",
++					javaType: "java.lang.String",
++					comment: "Display name",
++					isPrimaryKey: false,
++				}),
++			])
++		},
++	)
++
+ 	it("should map MySQL text types to java.lang.String", () => {
+ 		const result = parseDDL(`
+ 			CREATE TABLE articles (

@@ -1,0 +1,242 @@
+[
+  {
+    "sha": "c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+    "node_id": "C_kwDOU78a4doAKGM5MGY5NTg3ZGI5NGI2ZjU2M2JjOWQ2ZmFhYTczYmZlNWRjNDc3MGY",
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+    "author": {
+      "name": "swanpark8538",
+      "email": "swanpark8538@gmail.com",
+      "date": "2026-10-16T05:44:14Z"
+    },
+    "committer": {
+      "name": "swanpark8538",
+      "email": "swanpark8538@gmail.com",
+      "date": "2026-10-16T05:54:49Z"
+    },
+    "tree": {
+      "sha": "6b1549f5a789630baa015b16ef7bd82ff2cd863d",
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/6b1549f5a789630baa015b16ef7bd82ff2cd863d"
+    },
+    "message": "chore: 확장 아이콘을 eGovFrame 태극 로고로 교체",
+    "parents": [
+      {
+        "sha": "bc1864133ef3143118d33afb7ce43f5b8f433d5a",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/bc1864133ef3143118d33afb7ce43f5b8f433d5a",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/bc1864133ef3143118d33afb7ce43f5b8f433d5a"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "86d25b7811c30f323d065393ff34801825880490",
+    "node_id": "C_kwDOU78a4doAKDg2ZDI1Yjc4MTFjMzBmMzIzZDA2NTM5M2ZmMzQ4MDE4MjU4ODA0OTA",
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/86d25b7811c30f323d065393ff34801825880490",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/86d25b7811c30f323d065393ff34801825880490",
+    "author": {
+      "name": "swanpark8538",
+      "email": "swanpark8538@gmail.com",
+      "date": "2026-10-16T06:11:38Z"
+    },
+    "committer": {
+      "name": "swanpark8538",
+      "email": "swanpark8538@gmail.com",
+      "date": "2026-10-16T06:15:14Z"
+    },
+    "tree": {
+      "sha": "c0c24e94e19531d6b0a73e9954836cb0d4d2ad49",
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/c0c24e94e19531d6b0a73e9954836cb0d4d2ad49"
+    },
+    "message": "chore: egovframe-msa-common-components 템플릿에서 모바일 신분증 소스코드 제거",
+    "parents": [
+      {
+        "sha": "c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "sha": "3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+    "node_id": "C_kwDOU78a4doAKDMzNjVkMWE3ZmMyNzg2YmMxMWMzY2QzMTRmODFkZTg0NGY0NGQyYTU",
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+    "author": {
+      "name": "swanpark8538",
+      "email": "swanpark8538@gmail.com",
+      "date": "2026-10-16T06:40:33Z"
+    },
+    "committer": {
+      "name": "swanpark8538",
+      "email": "swanpark8538@gmail.com",
+      "date": "2026-10-16T06:40:33Z"
+    },
+    "tree": {
+      "sha": "dffe37428020a19749358748d9d473d4a8dfb06f",
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/dffe37428020a19749358748d9d473d4a8dfb06f"
+    },
+    "message": "docs: CHANGELOG에 v5.0.7 릴리스 섹션 반영 및 미릴리스 항목만 Unreleased에 유지",
+    "parents": [
+      {
+        "sha": "86d25b7811c30f323d065393ff34801825880490",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/86d25b7811c30f323d065393ff34801825880490",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/86d25b7811c30f323d065393ff34801825880490"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "event": "committed"
+  },
+  {
+    "id": 34362987877,
+    "node_id": "ME_lADOU78a4c8AAAABaCJVrs8AAAAIADGVZQ",
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/issues/events/34362987877",
+    "actor": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "merged",
+    "commit_id": "0e2e9e97c688264d9a993b7d7f941b8ef14d541b",
+    "commit_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/0e2e9e97c688264d9a993b7d7f941b8ef14d541b",
+    "created_at": "2026-10-27T12:06:30Z",
+    "performed_via_github_app": null
+  },
+  {
+    "id": 34362988079,
+    "node_id": "CE_lADOU78a4c8AAAABaCJVrs8AAAAIADGWLw",
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/issues/events/34362988079",
+    "actor": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "event": "closed",
+    "commit_id": null,
+    "commit_url": null,
+    "created_at": "2026-10-27T12:06:30Z",
+    "state_reason": null,
+    "intent": null,
+    "performed_via_github_app": null
+  },
+  {
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/issues/comments/6441460922",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/pull/16#issuecomment-6441460922",
+    "issue_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/issues/16",
+    "id": 6441460922,
+    "node_id": "IC_kwDOU78a4c8AAAABf_Dkug",
+    "user": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-10-27T12:06:31Z",
+    "updated_at": "2026-10-27T12:06:31Z",
+    "body": "중복: #15와 동일한 main→work 동기화라 #15 병합으로 해소됩니다.",
+    "author_association": "OWNER",
+    "reactions": {
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/issues/comments/6441460922/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null,
+    "event": "commented",
+    "actor": {
+      "login": "leejongyoung",
+      "id": 105860712,
+      "node_id": "U_kgDOBk9OaA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/105860712?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leejongyoung",
+      "html_url": "https://github.com/leejongyoung",
+      "followers_url": "https://api.github.com/users/leejongyoung/followers",
+      "following_url": "https://api.github.com/users/leejongyoung/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leejongyoung/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leejongyoung/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leejongyoung/subscriptions",
+      "organizations_url": "https://api.github.com/users/leejongyoung/orgs",
+      "repos_url": "https://api.github.com/users/leejongyoung/repos",
+      "events_url": "https://api.github.com/users/leejongyoung/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leejongyoung/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    }
+  }
+]

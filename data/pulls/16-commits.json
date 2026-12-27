@@ -1,0 +1,248 @@
+[
+  {
+    "sha": "c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+    "node_id": "C_kwDOU78a4doAKGM5MGY5NTg3ZGI5NGI2ZjU2M2JjOWQ2ZmFhYTczYmZlNWRjNDc3MGY",
+    "commit": {
+      "author": {
+        "name": "swanpark8538",
+        "email": "swanpark8538@gmail.com",
+        "date": "2026-10-16T05:44:14Z"
+      },
+      "committer": {
+        "name": "swanpark8538",
+        "email": "swanpark8538@gmail.com",
+        "date": "2026-10-16T05:54:49Z"
+      },
+      "message": "chore: 확장 아이콘을 eGovFrame 태극 로고로 교체",
+      "tree": {
+        "sha": "6b1549f5a789630baa015b16ef7bd82ff2cd863d",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/6b1549f5a789630baa015b16ef7bd82ff2cd863d"
+      },
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+    "comments_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f/comments",
+    "author": {
+      "login": "swanpark8538",
+      "id": 160217149,
+      "node_id": "U_kgDOCYy4PQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160217149?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/swanpark8538",
+      "html_url": "https://github.com/swanpark8538",
+      "followers_url": "https://api.github.com/users/swanpark8538/followers",
+      "following_url": "https://api.github.com/users/swanpark8538/following{/other_user}",
+      "gists_url": "https://api.github.com/users/swanpark8538/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/swanpark8538/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/swanpark8538/subscriptions",
+      "organizations_url": "https://api.github.com/users/swanpark8538/orgs",
+      "repos_url": "https://api.github.com/users/swanpark8538/repos",
+      "events_url": "https://api.github.com/users/swanpark8538/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/swanpark8538/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "swanpark8538",
+      "id": 160217149,
+      "node_id": "U_kgDOCYy4PQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160217149?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/swanpark8538",
+      "html_url": "https://github.com/swanpark8538",
+      "followers_url": "https://api.github.com/users/swanpark8538/followers",
+      "following_url": "https://api.github.com/users/swanpark8538/following{/other_user}",
+      "gists_url": "https://api.github.com/users/swanpark8538/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/swanpark8538/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/swanpark8538/subscriptions",
+      "organizations_url": "https://api.github.com/users/swanpark8538/orgs",
+      "repos_url": "https://api.github.com/users/swanpark8538/repos",
+      "events_url": "https://api.github.com/users/swanpark8538/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/swanpark8538/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bc1864133ef3143118d33afb7ce43f5b8f433d5a",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/bc1864133ef3143118d33afb7ce43f5b8f433d5a",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/bc1864133ef3143118d33afb7ce43f5b8f433d5a"
+      }
+    ]
+  },
+  {
+    "sha": "86d25b7811c30f323d065393ff34801825880490",
+    "node_id": "C_kwDOU78a4doAKDg2ZDI1Yjc4MTFjMzBmMzIzZDA2NTM5M2ZmMzQ4MDE4MjU4ODA0OTA",
+    "commit": {
+      "author": {
+        "name": "swanpark8538",
+        "email": "swanpark8538@gmail.com",
+        "date": "2026-10-16T06:11:38Z"
+      },
+      "committer": {
+        "name": "swanpark8538",
+        "email": "swanpark8538@gmail.com",
+        "date": "2026-10-16T06:15:14Z"
+      },
+      "message": "chore: egovframe-msa-common-components 템플릿에서 모바일 신분증 소스코드 제거",
+      "tree": {
+        "sha": "c0c24e94e19531d6b0a73e9954836cb0d4d2ad49",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/c0c24e94e19531d6b0a73e9954836cb0d4d2ad49"
+      },
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/86d25b7811c30f323d065393ff34801825880490",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/86d25b7811c30f323d065393ff34801825880490",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/86d25b7811c30f323d065393ff34801825880490",
+    "comments_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/86d25b7811c30f323d065393ff34801825880490/comments",
+    "author": {
+      "login": "swanpark8538",
+      "id": 160217149,
+      "node_id": "U_kgDOCYy4PQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160217149?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/swanpark8538",
+      "html_url": "https://github.com/swanpark8538",
+      "followers_url": "https://api.github.com/users/swanpark8538/followers",
+      "following_url": "https://api.github.com/users/swanpark8538/following{/other_user}",
+      "gists_url": "https://api.github.com/users/swanpark8538/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/swanpark8538/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/swanpark8538/subscriptions",
+      "organizations_url": "https://api.github.com/users/swanpark8538/orgs",
+      "repos_url": "https://api.github.com/users/swanpark8538/repos",
+      "events_url": "https://api.github.com/users/swanpark8538/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/swanpark8538/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "swanpark8538",
+      "id": 160217149,
+      "node_id": "U_kgDOCYy4PQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160217149?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/swanpark8538",
+      "html_url": "https://github.com/swanpark8538",
+      "followers_url": "https://api.github.com/users/swanpark8538/followers",
+      "following_url": "https://api.github.com/users/swanpark8538/following{/other_user}",
+      "gists_url": "https://api.github.com/users/swanpark8538/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/swanpark8538/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/swanpark8538/subscriptions",
+      "organizations_url": "https://api.github.com/users/swanpark8538/orgs",
+      "repos_url": "https://api.github.com/users/swanpark8538/repos",
+      "events_url": "https://api.github.com/users/swanpark8538/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/swanpark8538/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/c90f9587db94b6f563bc9d6faaa73bfe5dc4770f"
+      }
+    ]
+  },
+  {
+    "sha": "3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+    "node_id": "C_kwDOU78a4doAKDMzNjVkMWE3ZmMyNzg2YmMxMWMzY2QzMTRmODFkZTg0NGY0NGQyYTU",
+    "commit": {
+      "author": {
+        "name": "swanpark8538",
+        "email": "swanpark8538@gmail.com",
+        "date": "2026-10-16T06:40:33Z"
+      },
+      "committer": {
+        "name": "swanpark8538",
+        "email": "swanpark8538@gmail.com",
+        "date": "2026-10-16T06:40:33Z"
+      },
+      "message": "docs: CHANGELOG에 v5.0.7 릴리스 섹션 반영 및 미릴리스 항목만 Unreleased에 유지",
+      "tree": {
+        "sha": "dffe37428020a19749358748d9d473d4a8dfb06f",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/trees/dffe37428020a19749358748d9d473d4a8dfb06f"
+      },
+      "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/git/commits/3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+    "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/3365d1a7fc2786bc11c3cd314f81de844f44d2a5",
+    "comments_url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/3365d1a7fc2786bc11c3cd314f81de844f44d2a5/comments",
+    "author": {
+      "login": "swanpark8538",
+      "id": 160217149,
+      "node_id": "U_kgDOCYy4PQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160217149?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/swanpark8538",
+      "html_url": "https://github.com/swanpark8538",
+      "followers_url": "https://api.github.com/users/swanpark8538/followers",
+      "following_url": "https://api.github.com/users/swanpark8538/following{/other_user}",
+      "gists_url": "https://api.github.com/users/swanpark8538/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/swanpark8538/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/swanpark8538/subscriptions",
+      "organizations_url": "https://api.github.com/users/swanpark8538/orgs",
+      "repos_url": "https://api.github.com/users/swanpark8538/repos",
+      "events_url": "https://api.github.com/users/swanpark8538/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/swanpark8538/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "swanpark8538",
+      "id": 160217149,
+      "node_id": "U_kgDOCYy4PQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/160217149?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/swanpark8538",
+      "html_url": "https://github.com/swanpark8538",
+      "followers_url": "https://api.github.com/users/swanpark8538/followers",
+      "following_url": "https://api.github.com/users/swanpark8538/following{/other_user}",
+      "gists_url": "https://api.github.com/users/swanpark8538/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/swanpark8538/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/swanpark8538/subscriptions",
+      "organizations_url": "https://api.github.com/users/swanpark8538/orgs",
+      "repos_url": "https://api.github.com/users/swanpark8538/repos",
+      "events_url": "https://api.github.com/users/swanpark8538/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/swanpark8538/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "86d25b7811c30f323d065393ff34801825880490",
+        "url": "https://api.github.com/repos/leejongyoung/egovframe-vscode-initializr-legacy/commits/86d25b7811c30f323d065393ff34801825880490",
+        "html_url": "https://github.com/leejongyoung/egovframe-vscode-initializr-legacy/commit/86d25b7811c30f323d065393ff34801825880490"
+      }
+    ]
+  }
+]
