@@ -13,11 +13,11 @@ fork-only and must be excluded from submissions to
   guidance live here. Start upstream-bound topics from current `main`; start
   fork-infrastructure topics from `work`. Open fork PRs against `work`, run
   checks, and review before considering an upstream submission.
-- Only `main` is mirrored. The old `5.0.x`, `develop`, `version-arch`, and
-  submission branches belong to the separate
-  [legacy fork](https://github.com/leejongyoung/egovframe-vscode-initializr-legacy).
-  Use that repository's URLs for pre-migration issues and PRs. Do not merge
-  its unrelated history into this fork.
+- Only `main` is mirrored. `legacy` preserves the previous fork's `work`;
+  `legacy/heads/*` and `legacy/tags/*` tags preserve its other branches and
+  releases. Use the [legacy records](https://github.com/leejongyoung/egovframe-vscode-initializr/tree/legacy-records)
+  for pre-migration issues, PRs and comments. Do not merge either archive
+  branch into `work` or `main`.
 
 The fork CI runs root and Webview tests, type checking, lint, and the
 production build on `work` PRs and pushes using `.nvmrc`. It is a code build,
