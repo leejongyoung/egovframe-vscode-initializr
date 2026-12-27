@@ -26,27 +26,13 @@ F5 verification and screenshots or a reproducible observation.
 
 ## Upstream submission
 
-Batch reviewed changes on `work` instead of sending one upstream PR after
-every fork PR. From a clean checkout run:
+Run from a full clone. Start with a fork issue, reference it in the fork PR body, and merge into `work` after review. Preview only the selected PRs (repeat `--pr` to batch):
 
 ```sh
-scripts/open_upstream_pr.sh work main --title "..." --body-file /path/to/body.md
+scripts/open_upstream_pr.sh work main --pr "$PR" --issue "$ISSUE" --title "$TITLE" --body-file /path/to/body.md
 ```
 
-The script creates a disposable `upstream-submit/*` branch, removes fork-only
-files listed in its `DENYLIST`, and opens an upstream PR against `main`.
-Inspect its exact file list and diff against upstream `main` before sending;
-update `DENYLIST` whenever fork-only files are added. Never make an upstream
-PR directly from `work` or a topic branch used for further development:
-GitHub recalculates an open PR from its live head after every push.
-
-`.github/workflows/check-upstream-pr-hygiene.yml` publishes upstream PRs to
-[the permanent monitor](https://github.com/leejongyoung/egovframe-vscode-initializr/issues/2)
-daily. After publishing, it fails if one of our open PRs does not use
-`upstream-submit/*`; the failing run is a continuing alert until the PR is
-closed or resubmitted. The schedule runs from default branch `work`, even
-when a topic branch lacks workflows. Existing upstream PRs, if any, must be
-inspected before changing this rule.
+Review the diff against the current upstream base, then add `--publish` to create a new submission. The pinned [shared policy](https://github.com/leejongyoung/egovframe-docs/blob/4b1a7b774dd30bb1f3203733e887090ff9a41a4a/scripts/submission_policy.py) excludes fork automation and assistant files. Never publish directly from `work` or update an existing PR head. Only `upstream-submit`, `upstream-submit-<id>` and `upstream-submit/<id>` are submission heads. The [daily monitor](https://github.com/leejongyoung/egovframe-vscode-initializr/issues/2) checks our open PR heads and changed paths.
 
 Opening a PR, marking it ready, passing CI, and merging are separate events.
 Record version or branch dependencies and required merge order in PR bodies.
