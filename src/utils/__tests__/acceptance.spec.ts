@@ -164,18 +164,21 @@ describe.skipIf(!ACCEPTANCE_DIR)("아키텍처 점검 인수 검증 (공식 템�
 	)
 
 	it.skipIf(!fs.existsSync(projectDir("egovframe-msa-portal-backend/msa-board-service")))(
-		"egovframe-msa-portal-backend/msa-board-service: project Unknown, fdl-logging unknown",
+		"egovframe-msa-portal-backend/msa-board-service: 필수 모듈 누락과 명시적 제외를 구분한다",
 		async () => {
 			const name = "egovframe-msa-portal-backend/msa-board-service"
 			const results = await run(name)
 			summarize(name, results)
 
-			expect(results.project?.result).toBe("Unknown")
+			expect(results.project?.result).toBe("NotFound")
 			const libs = results.project?.modules.flatMap((m) => m.requiredLibraries) ?? []
+			expect(libs.find((l) => l.name === "ptl-mvc")?.status).toBe("missing")
 			expect(libs.find((l) => l.name === "fdl-cmmn")?.status).toBe("direct")
-			const logging = libs.find((l) => l.name === "fdl-logging")
-			expect(logging?.status).toBe("unknown")
-			expect(logging?.evidence).toContain("may be transitive via org.egovframe.cloud:egovframe-cloud-module-common")
+			expect(libs.find((l) => l.name === "fdl-logging")).toMatchObject({
+				status: "excluded",
+				via: ["fdl-cmmn", "fdl-logging"],
+			})
+			expect(libs.find((l) => l.name === "psl-dataaccess")?.status).toBe("excluded")
 		},
 		TIMEOUT,
 	)

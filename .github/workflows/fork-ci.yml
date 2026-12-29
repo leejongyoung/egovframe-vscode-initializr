@@ -1,36 +1,50 @@
 name: Fork CI
 
 on:
-    pull_request:
-        branches: [work]
-    push:
-        branches: [work]
+  pull_request:
+    branches: [work]
+  push:
+    branches: [work]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-    verify:
-        if: github.repository == 'leejongyoung/egovframe-vscode-initializr'
-        runs-on: ubuntu-latest
-        permissions:
-            contents: read
-        steps:
-            - uses: actions/checkout@v4
-              with:
-                  lfs: true
-                  persist-credentials: false
-            - uses: actions/setup-node@v4
-              with:
-                  node-version-file: .nvmrc
-                  cache: npm
-                  cache-dependency-path: |
-                      package-lock.json
-                      webview-ui/package-lock.json
-            - name: Install extension dependencies
-              run: npm ci
-            - name: Install Webview dependencies
-              run: npm ci --prefix webview-ui
-            - name: Test extension
-              run: npm test
-            - name: Test Webview
-              run: npm test --prefix webview-ui
-            - name: Build production bundle
-              run: npm run package
+  verify:
+    name: Extension and Webview
+    if: github.repository == 'leejongyoung/egovframe-vscode-initializr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            webview-ui/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix webview-ui
+      - name: Prepare fixture directory
+        run: echo "EGOV_ACCEPTANCE_DIR=$RUNNER_TEMP/acceptance" >> "$GITHUB_ENV"
+      - name: Extract the six official architecture fixtures
+        run: |
+          mkdir -p "$EGOV_ACCEPTANCE_DIR"
+          for name in web boot-web template-common-components boot-simple-backend boot-batch-db-web msa-portal-backend; do
+            unzip -q "templates/projects/examples/egovframe-$name.zip" -d "$EGOV_ACCEPTANCE_DIR/egovframe-$name"
+          done
+          test -d "$EGOV_ACCEPTANCE_DIR/egovframe-msa-portal-backend/msa-board-service"
+      - name: Test extension and architecture fixtures
+        run: npm test
+      - name: Test Webview
+        run: npm test --prefix webview-ui
+      - name: Type-check, lint and build production bundle
+        run: npm run package
